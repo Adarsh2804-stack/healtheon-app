@@ -1,0 +1,97 @@
+/* =========================================================
+   Design Tokens — THE single source of truth
+   Rebrand = edit this file only. Nothing else.
+   ========================================================= */
+
+:root {
+  /* ── Color: Base ─────────────────────────────────────── */
+  /* Values are HSL channel triples so Tailwind can compose:
+     hsl(var(--x) / <alpha>)                               */
+  --background: 230 30% 97.5%;     /* #f6f7fb soft grey canvas    */
+  --foreground: 228 26% 12%;       /* #171b2b ink                 */
+  --card: 0 0% 100%;               /* pure white cards            */
+  --card-foreground: 228 26% 12%;
+
+  /* ── Color: Muted ────────────────────────────────────── */
+  --muted: 224 10% 46%;            /* #6b7183 secondary text      */
+  --muted-surface: 230 30% 96%;    /* #f2f3f8 subtle fill         */
+
+  /* ── Color: Structure ────────────────────────────────── */
+  --border: 228 22% 93%;           /* #eaecf3 hairline            */
+  --input: 228 20% 90%;
+  --ring: 232 64% 51%;             /* focus ring = royal blue     */
+
+  /* ── Color: Primary (royal indigo-blue) ─────────────── */
+  --primary: 232 64% 51%;          /* #3346d3                     */
+  --primary-foreground: 0 0% 100%;
+
+  /* ── Color: Accent ───────────────────────────────────── */
+  --accent: 232 80% 96%;           /* #eef0fd soft lavender       */
+  --accent-foreground: 233 63% 33%;
+
+  /* HealtheonAI palette additions */
+  --primary-dark: 233 63% 33%;     /* #1f2a8a                     */
+  --secondary: 224 10% 46%;
+  --tertiary: 232 22% 40%;
+  --surface-container: 230 30% 96%;
+  --mint: 231 78% 93%;             /* (legacy name) → lavender    */
+  --lavender: 226 96% 93%;
+  --sage: 86 44% 84%;
+  --sky: 230 56% 85%;
+  --lilac: 270 70% 89%;
+  --blush: 334 100% 92%;
+  --predictive: 270 40% 50%;
+
+  /* ── Color: Semantic ─────────────────────────────────── */
+  --success: 160 84% 30%;         /* #0E8C5A                     */
+  --success-surface: 160 60% 95%;
+  --warning: 35 92% 42%;          /* #CB7A07 amber               */
+  --warning-surface: 38 92% 95%;
+  --danger: 0 72% 51%;            /* #DC2626                     */
+  --danger-surface: 0 86% 97%;
+  --info: 217 79% 51%;            /* #2563EB blue (Reviewed / Autopilot) */
+  --info-surface: 214 95% 95%;
+
+  /* ── Color: Confidence Spectrum (THE signature) ─────── */
+  /* Used by code-card confidence meter: low → mid → high  */
+  --conf-low: 42 95% 45%;         /* #E0A100 amber               */
+  --conf-mid: 231 83% 65%;        /* #5b6ef0 periwinkle          */
+  --conf-high: 232 64% 51%;       /* #3346d3 royal blue          */
+
+  /* ── Color: Chart Series (Recharts) ─────────────────── */
+  --chart-1: 232 64% 51%;
+  --chart-2: 231 83% 72%;
+  --chart-3: 35 92% 42%;
+  --chart-4: 160 84% 30%;
+  --chart-5: 224 12% 60%;
+
+  /* ── Typography ──────────────────────────────────────── */
+  --font-display: "Poppins", "Inter", system-ui, sans-serif;
+  --font-sans: "Poppins", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, monospace; /* ALL codes */
+  /* Brand wordmark keeps its original face — the logo does not change. */
+  --font-brand: "Manrope", "Inter", system-ui, sans-serif;
+
+  /* ── Radius ──────────────────────────────────────────── */
+  --radius: 0.75rem;              /* cards → rounded-lg (12px)   */
+  /* Derived: md = radius - 4px, sm = radius - 6px          */
+
+  /* ── Shadows (barely-there — flat, clean admin look) ── */
+  --shadow-sm: 0 1px 2px 0 hsl(230 30% 20% / 0.03);
+  --shadow-md: 0 1px 2px hsl(230 30% 20% / 0.03), 0 6px 18px -12px hsl(230 40% 25% / 0.10);
+  --shadow-lg: 0 2px 4px hsl(230 30% 20% / 0.04), 0 18px 40px -18px hsl(230 40% 25% / 0.20);
+
+  /* ── Motion ──────────────────────────────────────────── */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur-normal: 220ms;
+}
+
+/* ── Dark-mode readiness (structure only) ─────────────────
+   Light is the only implemented theme. Add values here
+   when dark mode is needed — all components will update
+   automatically because they reference tokens, not literals.
+   ─────────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  /* override the same tokens here later */
+}

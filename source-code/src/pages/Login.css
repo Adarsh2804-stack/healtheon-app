@@ -1,0 +1,74 @@
+/* Login screen — ported from the "AI RCM Login" design (Healtheon).
+   All rules scoped under .rcm-login so nothing leaks into the rest of the app. */
+
+@keyframes rcm-flowDot {
+  0%   { top: -6px; opacity: 0; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes rcm-floatY {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+@keyframes rcm-sheen {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes rcm-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .3; }
+}
+
+.rcm-login .agentCard {
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s, border-color .35s;
+}
+.rcm-login .agentCard:hover {
+  transform: translateY(-3px) scale(1.012);
+  box-shadow: 0 22px 50px -26px rgba(31,42,100, .4);
+  border-color: rgba(51,70,211, .4);
+}
+.rcm-login .fld:focus {
+  outline: none;
+  border-color: #3346d3;
+  box-shadow: 0 0 0 3px rgba(51,70,211, .14);
+}
+.rcm-login .btnPrimary {
+  transition: transform .2s, box-shadow .3s, filter .3s;
+}
+.rcm-login .btnPrimary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 14px 34px -10px rgba(42,55,176, .55);
+}
+.rcm-login .btnPrimary:disabled {
+  opacity: .7;
+  cursor: default;
+}
+.rcm-login .lnk {
+  transition: color .2s;
+  cursor: pointer;
+}
+.rcm-login .lnk:hover {
+  color: #3346d3;
+}
+.rcm-login ::placeholder {
+  color: #9aa6a3;
+}
+
+/* The sign-in screen never scrolls: on shorter windows, shed secondary detail. */
+@media (max-height: 820px) {
+  .rcm-login .rcm-tags { display: none !important; }
+}
+@media (max-height: 640px) {
+  .rcm-login .rcm-sub,
+  .rcm-login .rcm-foot { display: none !important; }
+  .rcm-login .rcm-form { padding: 22px 26px 18px !important; }
+}
+
+/* Below the design's intended desktop width, drop the showcase and center the card. */
+@media (max-width: 880px) {
+  .rcm-login .rcm-left { display: none !important; }
+  .rcm-login .rcm-form { padding: 24px 22px 20px !important; }
+  .rcm-login .rcm-grid { grid-template-columns: 1fr !important; }
+}
